@@ -87,6 +87,7 @@ vim.pack.add({
 	{ src = "https://github.com/ficcdaf/ashen.nvim" },
 	{ src = "https://github.com/vyfor/cord.nvim" },
 	{ src = "https://github.com/MeanderingProgrammer/render-markdown.nvim" },
+	{ src = "https://github.com/stevearc/aerial.nvim" },
 })
 
 if vim.fn.executable("make") == 1 then

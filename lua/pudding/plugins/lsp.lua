@@ -70,10 +70,7 @@ local managed_servers = {}
 
 for name, config in pairs(servers) do
 	vim.lsp.config(name, config)
-
-	if name ~= "nushell" then
-		table.insert(managed_servers, name)
-	end
+	table.insert(managed_servers, name)
 end
 
 table.sort(managed_servers)
@@ -82,5 +79,3 @@ require("mason-lspconfig").setup({
 	ensure_installed = managed_servers,
 	automatic_enable = managed_servers,
 })
-
-vim.lsp.enable("nushell")

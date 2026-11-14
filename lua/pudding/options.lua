@@ -45,8 +45,16 @@ opt.spelllang = { "en_us" }
 
 vim.api.nvim_create_autocmd("FileType", {
 	group = vim.api.nvim_create_augroup("pudding-spelling", { clear = true }),
-	pattern = { "markdown", "text", "gitcommit", "typst" },
+	pattern = { "markdown", "text", "gitcommit" },
 	callback = function()
 		vim.opt_local.spell = true
+	end,
+})
+
+vim.api.nvim_create_autocmd("FileType", {
+	group = vim.api.nvim_create_augroup("pudding-markdown", { clear = true }),
+	pattern = "markdown",
+	callback = function(event)
+		vim.treesitter.start(event.buf)
 	end,
 })

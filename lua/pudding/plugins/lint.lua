@@ -6,12 +6,7 @@ lint.linters_by_ft = {
 	css = { "stylelint" },
 	yaml = { "yamllint" },
 	markdown = { "markdownlint-cli2" },
-	nix = { "statix" },
-	elixir = { "credo" },
-	java = { "checkstyle" },
-	kotlin = { "detekt" },
 	javascript = { "oxlint" },
-	typescript = { "oxlint" },
 }
 
 vim.list_extend(lint.linters.luacheck.args, {
@@ -53,7 +48,6 @@ local function has_stylelint_config()
 			"stylelint.config.js",
 			"stylelint.config.mjs",
 			"stylelint.config.cjs",
-			"stylelint.config.ts",
 			".stylelintrc",
 			".stylelintrc.json",
 			".stylelintrc.yaml",
@@ -98,35 +92,6 @@ lint.linters.stylelint = function()
 	return config
 end
 
-lint.linters.checkstyle.args = {
-	"-f",
-	"sarif",
-	"-c",
-	function()
-		return find_config({ "checkstyle.xml" }) or "/google_checks.xml"
-	end,
-}
-
-local detekt = lint.linters.detekt
-
-lint.linters.detekt = function()
-	local config = vim.deepcopy(detekt)
-
-	config.append_fname = false
-	config.args = {
-		"--input",
-		vim.api.nvim_buf_get_name(0),
-		"--build-upon-default-config",
-	}
-
-	local project_config = find_config({ "detekt.yml" })
-	if project_config then
-		vim.list_extend(config.args, { "--config", project_config })
-	end
-
-	return config
-end
-
 local root_markers = {
 	htmlhint = { ".htmlhintrc", "package.json", ".git" },
 	stylelint = {
@@ -144,26 +109,9 @@ local root_markers = {
 		".markdownlint.json",
 		".git",
 	},
-	statix = { "statix.toml", "flake.nix", ".git" },
-	credo = { "mix.exs" },
-	checkstyle = {
-		"checkstyle.xml",
-		"pom.xml",
-		"build.gradle.kts",
-		"build.gradle",
-		".git",
-	},
-	detekt = {
-		"detekt.yml",
-		"build.gradle.kts",
-		"build.gradle",
-		".git",
-	},
 	oxlint = {
 		".oxlintrc.json",
 		".oxlintrc.jsonc",
-		"oxlint.config.ts",
-		"oxlint.config.mts",
 		"package.json",
 		".git",
 	},
@@ -185,11 +133,9 @@ local function run_lint(bufnr)
 		for _, name in ipairs(linters) do
 			local root = vim.fs.root(filename, root_markers[name] or { ".git" })
 
-			if name ~= "credo" or root then
-				lint.try_lint(name, {
-					cwd = root or vim.fs.dirname(filename),
-				})
-			end
+			lint.try_lint(name, {
+				cwd = root or vim.fs.dirname(filename),
+			})
 		end
 	end)
 end

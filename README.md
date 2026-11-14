@@ -4,21 +4,15 @@ My custom neovim configuration
 
 ## Languages
 
-- Elixir including EEx and HEEx fmt
 - Rust
 - Zig
 - Lua
 - Python
-- HTML/CSS/SCSS/Less
-- JavaScript/TypeScript
-- C#
-- Java/Kotlin
-- Nix
-- Shells (Bash, Fish, Nu)
+- HTML and CSS
+- JavaScript
+- Shells (Bash and Fish)
 - JSONC/JSON/TOML/YAML
-- Typst
 - C/C++
-- Just
 - Markdown
 
 ## Installation
@@ -41,15 +35,7 @@ Expects the following installed:
 - luarocks
 - rust (rustfmt, clippy, cargo, etc)
 - zig
-- nix when nil is enabled
-- just
-- nu and nufmt
 - fish
-- lazygit
-- pi
-- JDK25+
-- .NET 10 SDK
-- Elixir with Erlang/OTP and Mix
 - system clipboard
 - A nerd font for icons
 

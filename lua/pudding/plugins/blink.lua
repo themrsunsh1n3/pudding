@@ -10,10 +10,6 @@ require("blink.cmp").setup({
 		["<C-e>"] = { "cancel", "fallback" },
 	},
 
-	appearance = {
-		nerd_font_variant = "mono",
-	},
-
 	completion = {
 		documentation = {
 			auto_show = true,

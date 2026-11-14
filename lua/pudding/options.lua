@@ -17,7 +17,7 @@ opt.inccommand = "split"
 opt.mouse = "a"
 opt.showmode = false
 opt.signcolumn = "yes"
-opt.cursorline = false
+opt.cursorline = true
 opt.scrolloff = 5
 opt.winborder = "rounded"
 

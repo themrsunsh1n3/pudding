@@ -1,16 +1,13 @@
 vim.diagnostic.config({
-	update_in_insert = false,
 	severity_sort = true,
 
 	virtual_text = true,
-	virtual_lines = false,
 
 	underline = {
 		severity = { min = vim.diagnostic.severity.WARN },
 	},
 
 	float = {
-		border = "rounded",
 		source = "if_many",
 	},
 

@@ -66,16 +66,14 @@ vim.api.nvim_create_autocmd("LspDetach", {
 })
 
 local servers = require("pudding.plugins.languages")
-local managed_servers = {}
 
 for name, config in pairs(servers) do
 	vim.lsp.config(name, config)
-	table.insert(managed_servers, name)
 end
 
-table.sort(managed_servers)
+local names = vim.tbl_keys(servers)
 
 require("mason-lspconfig").setup({
-	ensure_installed = managed_servers,
-	automatic_enable = managed_servers,
+	ensure_installed = names,
+	automatic_enable = names,
 })

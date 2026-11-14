@@ -25,7 +25,7 @@ Expects the following installed:
 - git, curl, tar, gzip, unzip, ripgrep, fd
 - Make, C Compiler
 - Nodejs 22.22.2+ with NPM
-- Python 3.10 with pip and venv
+- Python 3.10+ with pip and venv
 - Lua
 - Luarocks
 - Rust (rustfmt, clippy, cargo, etc)

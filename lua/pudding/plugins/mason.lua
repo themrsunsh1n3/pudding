@@ -8,11 +8,7 @@ require("mason-tool-installer").setup({
 		"clang-format",
 		"shfmt",
 		"shellcheck",
-		"htmlhint",
-		"stylelint",
-		"yamllint",
 		"markdownlint-cli2",
-		"oxlint",
 	},
 
 	run_on_start = true,

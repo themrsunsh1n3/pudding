@@ -1,6 +1,6 @@
 # Pudding
 
-My custom neovim configuration
+My single file neovim configuration
 
 ## Languages
 
@@ -39,3 +39,5 @@ Clone it
 ```sh
 git clone https://git.elbaph.net/mrsunshine/pudding.git ~/.config/nvim
 ```
+
+Or just copy the `init.lua` file in your Neovim directory.

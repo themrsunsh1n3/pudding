@@ -22,21 +22,16 @@ Requires Neovim 0.12+ since I am using the native vim.pack package manager.
 Expects the following installed:
 
 - neovim 0.12+
-- git
-- curl
-- tar, gzip, unzip
-- ripgrep
-- fd
-- make
-- c compiler
-- nodejs 22.22.2+ with npm
-- Python 3 with pip and venv
-- lua
-- luarocks
-- rust (rustfmt, clippy, cargo, etc)
-- zig
-- fish
-- system clipboard
+- git, curl, tar, gzip, unzip, ripgrep, fd
+- Make, C Compiler
+- Nodejs 22.22.2+ with NPM
+- Python 3.10 with pip and venv
+- Lua
+- Luarocks
+- Rust (rustfmt, clippy, cargo, etc)
+- Zig
+- Fish
+- System clipboard
 - A nerd font for icons
 
 Clone it

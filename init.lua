@@ -1,6 +1,5 @@
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
-vim.g.have_nerd_font = true
 
 local opt = vim.opt
 
@@ -84,12 +83,6 @@ end, {
 	desc = "Update plugins",
 })
 
-map("n", "<leader>tsc", function()
-	vim.opt_local.spell = not vim.opt_local.spell:get()
-end, {
-	desc = "Toggle spell checking",
-})
-
 vim.diagnostic.config({
 	severity_sort = true,
 
@@ -162,7 +155,6 @@ vim.pack.add({
 	{ src = "https://github.com/nvim-tree/nvim-web-devicons" },
 	{ src = "https://github.com/stevearc/oil.nvim" },
 	{ src = "https://github.com/akinsho/toggleterm.nvim" },
-	{ src = "https://github.com/folke/which-key.nvim" },
 	{ src = "https://github.com/nvim-lua/plenary.nvim" },
 	{ src = "https://github.com/nvim-telescope/telescope.nvim" },
 	{ src = "https://github.com/nvim-telescope/telescope-ui-select.nvim" },
@@ -184,11 +176,124 @@ if vim.fn.executable("make") == 1 then
 end
 
 require("nvim-autopairs").setup({})
-
 require("guess-indent").setup({})
+require("fidget").setup({})
+require("todo-comments").setup({})
+require("lualine").setup({})
+require("oil").setup({
+	columns = {
+		"icon",
+		"size",
+	},
+
+	view_options = {
+		show_hidden = true,
+	},
+})
+
+vim.keymap.set("n", "-", "<cmd>Oil<CR>", {
+	desc = "Open parent directory",
+})
+
+require("toggleterm").setup({
+	direction = "float",
+})
+
+vim.keymap.set("n", "<leader>tt", "<cmd>ToggleTerm<CR>", {
+	desc = "Toggle floating terminal",
+	silent = true,
+})
+
+require("gitsigns").setup({
+	signs = {
+		delete = { text = "_" },
+		topdelete = { text = "‾" },
+	},
+
+	signs_staged = {
+		delete = { text = "_" },
+		topdelete = { text = "‾" },
+	},
+})
+
+vim.cmd.colorscheme("kanagawa-dragon")
+
+local telescope = require("telescope")
+local builtin = require("telescope.builtin")
+local themes = require("telescope.themes")
+telescope.setup({
+	extensions = {
+		["ui-select"] = {
+			themes.get_dropdown(),
+		},
+	},
+})
+telescope.load_extension("ui-select")
+pcall(telescope.load_extension, "fzf")
+
+map("n", "<leader>sh", builtin.help_tags, { desc = "Search help" })
+map("n", "<leader>sk", builtin.keymaps, { desc = "Search keymaps" })
+map("n", "<leader>sf", builtin.find_files, { desc = "Search files" })
+map("n", "<leader>ss", builtin.builtin, { desc = "Search Telescope pickers" })
+map({ "n", "x" }, "<leader>sw", builtin.grep_string, { desc = "Search word or selection" })
+map("n", "<leader>sg", builtin.live_grep, { desc = "Search project text" })
+map("n", "<leader>sd", builtin.diagnostics, { desc = "Search diagnostics" })
+map("n", "<leader>sr", builtin.resume, { desc = "Resume search" })
+map("n", "<leader>s.", builtin.oldfiles, { desc = "Search recent files" })
+map("n", "<leader>sc", builtin.commands, { desc = "Search commands" })
+map("n", "<leader><leader>", builtin.buffers, { desc = "Find buffers" })
+map("n", "<leader>tp", function()
+	builtin.colorscheme({ enable_preview = true, ignore_builtins = true })
+end, { desc = "Pick colorscheme" })
+
+map("n", "<leader>/", function()
+	builtin.current_buffer_fuzzy_find(themes.get_dropdown({
+		winblend = 10,
+		previewer = false,
+	}))
+end, {
+	desc = "Search current buffer",
+})
+
+map("n", "<leader>s/", function()
+	builtin.live_grep({
+		grep_open_files = true,
+		prompt_title = "Live Grep in Open Files",
+	})
+end, {
+	desc = "Search open files",
+})
+
+map("n", "<leader>cc", function()
+	builtin.find_files({
+		cwd = vim.fn.stdpath("config"),
+		prompt_title = "Neovim configuration",
+		hidden = true,
+	})
+end, {
+	desc = "Find Neovim config files",
+})
+
+vim.api.nvim_create_autocmd("LspAttach", {
+	group = vim.api.nvim_create_augroup("pudding-telescope-lsp", { clear = true }),
+	callback = function(event)
+		local function lsp_map(keys, action, desc)
+			map("n", keys, action, {
+				buffer = event.buf,
+				desc = desc,
+			})
+		end
+
+		lsp_map("grr", builtin.lsp_references, "Find references")
+		lsp_map("gri", builtin.lsp_implementations, "Find implementations")
+		lsp_map("grd", builtin.lsp_definitions, "Find definitions")
+		lsp_map("grt", builtin.lsp_type_definitions, "Find type definitions")
+		lsp_map("gO", builtin.lsp_document_symbols, "Find document symbols")
+		lsp_map("gW", builtin.lsp_dynamic_workspace_symbols, "Find workspace symbols")
+	end,
+})
 
 require("mason").setup({})
-
 require("mason-tool-installer").setup({
 	ensure_installed = {
 		"stylua",
@@ -234,86 +339,6 @@ require("blink.cmp").setup({
 	signature = {
 		enabled = true,
 	},
-})
-
-require("fidget").setup({})
-
-local telescope = require("telescope")
-local builtin = require("telescope.builtin")
-local themes = require("telescope.themes")
-
-telescope.setup({
-	extensions = {
-		["ui-select"] = {
-			themes.get_dropdown(),
-		},
-	},
-})
-
-telescope.load_extension("ui-select")
-
-pcall(telescope.load_extension, "fzf")
-
-map("n", "<leader>sh", builtin.help_tags, { desc = "Search help" })
-map("n", "<leader>sk", builtin.keymaps, { desc = "Search keymaps" })
-map("n", "<leader>sf", builtin.find_files, { desc = "Search files" })
-map("n", "<leader>ss", builtin.builtin, { desc = "Search Telescope pickers" })
-map({ "n", "x" }, "<leader>sw", builtin.grep_string, { desc = "Search word or selection" })
-map("n", "<leader>sg", builtin.live_grep, { desc = "Search project text" })
-map("n", "<leader>sd", builtin.diagnostics, { desc = "Search diagnostics" })
-map("n", "<leader>sr", builtin.resume, { desc = "Resume search" })
-map("n", "<leader>s.", builtin.oldfiles, { desc = "Search recent files" })
-map("n", "<leader>sc", builtin.commands, { desc = "Search commands" })
-map("n", "<leader><leader>", builtin.buffers, { desc = "Find buffers" })
-map("n", "<leader>tp", function()
-	builtin.colorscheme({ enable_preview = true, ignore_builtins = true })
-end, { desc = "Pick colorscheme" })
-
-map("n", "<leader>/", function()
-	builtin.current_buffer_fuzzy_find(themes.get_dropdown({
-		winblend = 10,
-		previewer = false,
-	}))
-end, {
-	desc = "Search current buffer",
-})
-
-map("n", "<leader>s/", function()
-	builtin.live_grep({
-		grep_open_files = true,
-		prompt_title = "Live Grep in Open Files",
-	})
-end, {
-	desc = "Search open files",
-})
-
-map("n", "<leader>cnc", function()
-	builtin.find_files({
-		cwd = vim.fn.stdpath("config"),
-		prompt_title = "Neovim configuration",
-		hidden = true,
-	})
-end, {
-	desc = "Find Neovim config files",
-})
-
-vim.api.nvim_create_autocmd("LspAttach", {
-	group = vim.api.nvim_create_augroup("pudding-telescope-lsp", { clear = true }),
-	callback = function(event)
-		local function lsp_map(keys, action, desc)
-			map("n", keys, action, {
-				buffer = event.buf,
-				desc = desc,
-			})
-		end
-
-		lsp_map("grr", builtin.lsp_references, "Find references")
-		lsp_map("gri", builtin.lsp_implementations, "Find implementations")
-		lsp_map("grd", builtin.lsp_definitions, "Find definitions")
-		lsp_map("grt", builtin.lsp_type_definitions, "Find type definitions")
-		lsp_map("gO", builtin.lsp_document_symbols, "Find document symbols")
-		lsp_map("gW", builtin.lsp_dynamic_workspace_symbols, "Find workspace symbols")
-	end,
 })
 
 require("lazydev").setup({
@@ -509,59 +534,3 @@ vim.api.nvim_create_autocmd("BufWritePost", {
 })
 
 vim.api.nvim_create_user_command("Lint", run_lint, { desc = "Lint the current buffer" })
-
-require("oil").setup({
-	columns = {
-		"icon",
-		"size",
-	},
-
-	view_options = {
-		show_hidden = true,
-	},
-})
-
-vim.keymap.set("n", "-", "<cmd>Oil<CR>", {
-	desc = "Open parent directory",
-})
-
-require("toggleterm").setup({
-	direction = "float",
-})
-
-vim.keymap.set("n", "<leader>tt", "<cmd>ToggleTerm<CR>", {
-	desc = "Toggle floating terminal",
-	silent = true,
-})
-
-require("which-key").setup({
-	delay = 0,
-
-	icons = {
-		mappings = vim.g.have_nerd_font,
-	},
-
-	spec = {
-		{ "<leader>s", group = "Search", mode = { "n", "x" } },
-		{ "<leader>t", group = "Toggle" },
-		{ "gr", group = "LSP actions" },
-	},
-})
-
-require("gitsigns").setup({
-	signs = {
-		delete = { text = "_" },
-		topdelete = { text = "‾" },
-	},
-
-	signs_staged = {
-		delete = { text = "_" },
-		topdelete = { text = "‾" },
-	},
-})
-
-require("todo-comments").setup({})
-
-require("lualine").setup({})
-
-vim.cmd.colorscheme("kanagawa-dragon")

@@ -245,6 +245,7 @@ map("n", "<leader><leader>", builtin.buffers, { desc = "Find buffers" })
 map("n", "<leader>tp", function()
 	builtin.colorscheme({ enable_preview = true, ignore_builtins = true })
 end, { desc = "Pick colorscheme" })
+map("n", "<leader>ss", builtin.spell_suggest, { desc = "Search spelling suggestions" })
 
 map("n", "<leader>/", function()
 	builtin.current_buffer_fuzzy_find(themes.get_dropdown({

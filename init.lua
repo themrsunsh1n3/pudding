@@ -62,6 +62,19 @@ vim.api.nvim_create_autocmd("FileType", {
 	end,
 })
 
+vim.api.nvim_create_autocmd("FileType", {
+	group = vim.api.nvim_create_augroup("pudding-go", { clear = true }),
+	pattern = { "go", "gomod", "gowork" },
+	callback = function()
+		vim.opt_local.expandtab = false
+		vim.opt_local.listchars = {
+			tab = "  ",
+			trail = "·",
+			nbsp = "␣",
+		}
+	end,
+})
+
 local map = vim.keymap.set
 
 map("n", "<Esc>", "<cmd>nohlsearch<CR><Esc>", {
@@ -234,7 +247,7 @@ pcall(telescope.load_extension, "fzf")
 map("n", "<leader>sh", builtin.help_tags, { desc = "Search help" })
 map("n", "<leader>sk", builtin.keymaps, { desc = "Search keymaps" })
 map("n", "<leader>sf", builtin.find_files, { desc = "Search files" })
-map("n", "<leader>ss", builtin.builtin, { desc = "Search Telescope pickers" })
+map("n", "<leader>sp", builtin.builtin, { desc = "Search Telescope pickers" })
 map({ "n", "x" }, "<leader>sw", builtin.grep_string, { desc = "Search word or selection" })
 map("n", "<leader>sg", builtin.live_grep, { desc = "Search project text" })
 map("n", "<leader>sd", builtin.diagnostics, { desc = "Search diagnostics" })
@@ -300,6 +313,7 @@ require("mason-tool-installer").setup({
 		"stylua",
 		"luacheck",
 		"prettier",
+		"goimports",
 		"clang-format",
 		"shfmt",
 		"shellcheck",
@@ -367,6 +381,21 @@ local servers = {
 	jsonls = {},
 	yamlls = {},
 	tombi = {},
+	gopls = {
+		settings = {
+			gopls = {
+				staticcheck = true,
+				hints = {
+					assignVariableTypes = true,
+					compositeLiteralFields = true,
+					constantValues = true,
+					functionTypeParameters = true,
+					parameterNames = true,
+					rangeVariableTypes = true,
+				},
+			},
+		},
+	},
 	rust_analyzer = {
 		settings = {
 			["rust-analyzer"] = {
@@ -485,6 +514,7 @@ conform.setup({
 		jsonc = { "prettier" },
 		yaml = { "prettier" },
 		toml = { "tombi" },
+		go = { "goimports" },
 		rust = { "rustfmt" },
 		zig = { "zigfmt" },
 		python = { "ruff_format" },

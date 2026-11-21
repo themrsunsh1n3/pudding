@@ -6,6 +6,7 @@ My single file neovim configuration
 
 - Rust
 - Zig
+- Go
 - Lua
 - Python
 - HTML and CSS
@@ -28,6 +29,7 @@ Expects the following installed:
 - Python 3.10+ with pip and venv
 - Lua
 - Luarocks
+- Go
 - Rust (rustfmt, clippy, cargo, etc)
 - Zig
 - Fish

@@ -310,6 +310,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
 require("mason").setup({})
 require("mason-tool-installer").setup({
 	ensure_installed = {
+		"tsc",
 		"stylua",
 		"luacheck",
 		"prettier",
@@ -375,7 +376,7 @@ local servers = {
 			},
 		},
 	},
-	ts_ls = {},
+	tsc = {},
 	html = {},
 	cssls = {},
 	jsonls = {},
@@ -508,6 +509,7 @@ conform.setup({
 	formatters_by_ft = {
 		lua = { "stylua" },
 		javascript = { "prettier" },
+		typescript = { "prettier" },
 		html = { "prettier" },
 		css = { "prettier" },
 		json = { "prettier" },

@@ -319,6 +319,7 @@ require("mason-tool-installer").setup({
 		"shfmt",
 		"shellcheck",
 		"markdownlint-cli2",
+		"checkmake",
 	},
 
 	run_on_start = true,
@@ -423,6 +424,7 @@ local servers = {
 	bashls = {},
 	fish_lsp = {},
 	marksman = {},
+	autotools_ls = {},
 }
 
 local group = vim.api.nvim_create_augroup("pudding-lsp", { clear = true })
@@ -550,6 +552,7 @@ local lint = require("lint")
 lint.linters_by_ft = {
 	lua = { "luacheck" },
 	markdown = { "markdownlint-cli2" },
+	make = { "checkmake" },
 }
 
 vim.list_extend(lint.linters.luacheck.args, {

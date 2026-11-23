@@ -10,11 +10,12 @@ My single file neovim configuration
 - Lua
 - Python
 - HTML and CSS
-- JavaScript
+- JavaScript/TypeScript
 - Shells (Bash and Fish)
 - JSONC/JSON/TOML/YAML
 - C/C++
 - Markdown
+- Make
 
 ## Installation
 

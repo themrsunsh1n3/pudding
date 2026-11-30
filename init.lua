@@ -46,6 +46,12 @@ end)
 
 opt.spelllang = { "en_us" }
 
+vim.filetype.add({
+	extension = {
+		m = "objc",
+	},
+})
+
 vim.api.nvim_create_autocmd("FileType", {
 	group = vim.api.nvim_create_augroup("pudding-spelling", { clear = true }),
 	pattern = { "markdown", "text", "gitcommit" },
@@ -524,6 +530,8 @@ conform.setup({
 		python = { "ruff_format" },
 		c = { "clang-format" },
 		cpp = { "clang-format" },
+		objc = { "clang-format" },
+		objcpp = { "clang-format" },
 		sh = { "shfmt" },
 		bash = { "shfmt" },
 		fish = { "fish_indent" },

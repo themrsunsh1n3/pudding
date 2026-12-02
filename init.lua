@@ -160,14 +160,12 @@ vim.pack.add({
 	{ src = "https://github.com/j-hui/fidget.nvim" },
 	{ src = "https://github.com/nvim-tree/nvim-web-devicons" },
 	{ src = "https://github.com/stevearc/oil.nvim" },
-	{ src = "https://github.com/akinsho/toggleterm.nvim" },
 	{ src = "https://github.com/nvim-lua/plenary.nvim" },
 	{ src = "https://github.com/nvim-telescope/telescope.nvim" },
 	{ src = "https://github.com/nvim-telescope/telescope-ui-select.nvim" },
 	{ src = "https://github.com/windwp/nvim-autopairs" },
 	{ src = "https://github.com/NMAC427/guess-indent.nvim" },
 	{ src = "https://github.com/lewis6991/gitsigns.nvim" },
-	{ src = "https://github.com/folke/todo-comments.nvim" },
 	{ src = "https://github.com/nvim-lualine/lualine.nvim" },
 	{ src = "https://github.com/folke/lazydev.nvim" },
 	{ src = "https://github.com/rebelot/kanagawa.nvim" },
@@ -184,7 +182,6 @@ end
 require("nvim-autopairs").setup({})
 require("guess-indent").setup({})
 require("fidget").setup({})
-require("todo-comments").setup({})
 require("lualine").setup({})
 require("oil").setup({
 	columns = {
@@ -199,15 +196,6 @@ require("oil").setup({
 
 vim.keymap.set("n", "-", "<cmd>Oil<CR>", {
 	desc = "Open parent directory",
-})
-
-require("toggleterm").setup({
-	direction = "float",
-})
-
-vim.keymap.set("n", "<leader>tt", "<cmd>ToggleTerm<CR>", {
-	desc = "Toggle floating terminal",
-	silent = true,
 })
 
 require("gitsigns").setup({

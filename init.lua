@@ -68,19 +68,6 @@ vim.api.nvim_create_autocmd("FileType", {
 	end,
 })
 
-vim.api.nvim_create_autocmd("FileType", {
-	group = vim.api.nvim_create_augroup("pudding-go", { clear = true }),
-	pattern = { "go", "gomod", "gowork" },
-	callback = function()
-		vim.opt_local.expandtab = false
-		vim.opt_local.listchars = {
-			tab = "  ",
-			trail = "·",
-			nbsp = "␣",
-		}
-	end,
-})
-
 local map = vim.keymap.set
 
 map("n", "<Esc>", "<cmd>nohlsearch<CR><Esc>", {
@@ -320,12 +307,10 @@ require("mason-tool-installer").setup({
 		"stylua",
 		"luacheck",
 		"prettier",
-		"goimports",
 		"clang-format",
 		"shfmt",
 		"shellcheck",
 		"markdownlint-cli2",
-		"checkmake",
 	},
 
 	run_on_start = true,
@@ -387,39 +372,7 @@ local servers = {
 	html = {},
 	cssls = {},
 	jsonls = {},
-	yamlls = {},
-	tombi = {},
-	gopls = {
-		settings = {
-			gopls = {
-				staticcheck = true,
-				hints = {
-					assignVariableTypes = true,
-					compositeLiteralFields = true,
-					constantValues = true,
-					functionTypeParameters = true,
-					parameterNames = true,
-					rangeVariableTypes = true,
-				},
-			},
-		},
-	},
-	rust_analyzer = {
-		settings = {
-			["rust-analyzer"] = {
-				check = {
-					command = "clippy",
-				},
-			},
-		},
-	},
 	zls = {},
-	basedpyright = {},
-	ruff = {
-		on_attach = function(client)
-			client.server_capabilities.hoverProvider = false
-		end,
-	},
 	clangd = {
 		cmd = {
 			"clangd",
@@ -430,7 +383,6 @@ local servers = {
 	bashls = {},
 	fish_lsp = {},
 	marksman = {},
-	autotools_ls = {},
 }
 
 local group = vim.api.nvim_create_augroup("pudding-lsp", { clear = true })
@@ -523,11 +475,7 @@ conform.setup({
 		json = { "prettier" },
 		jsonc = { "prettier" },
 		yaml = { "prettier" },
-		toml = { "tombi" },
-		go = { "goimports" },
-		rust = { "rustfmt" },
 		zig = { "zigfmt" },
-		python = { "ruff_format" },
 		c = { "clang-format" },
 		cpp = { "clang-format" },
 		objc = { "clang-format" },
@@ -560,7 +508,6 @@ local lint = require("lint")
 lint.linters_by_ft = {
 	lua = { "luacheck" },
 	markdown = { "markdownlint-cli2" },
-	make = { "checkmake" },
 }
 
 vim.list_extend(lint.linters.luacheck.args, {
